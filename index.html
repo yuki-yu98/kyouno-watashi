@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffdfe6">
+<title>きょうのわたし</title>
+<style>
+:root{
+ --bg:#fff8f6; --card:#fffdfc; --pink:#f58f9c; --pink2:#ffd9df;
+ --brown:#6d4937; --muted:#a98273; --line:#f4d9d5; --cream:#fff1e9;
+ --shadow:0 8px 24px rgba(130,80,65,.08); --radius:22px;
+}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(#fff8f6,#fff4f1);color:var(--brown);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+button,input,textarea,select{font:inherit} button{border:0;cursor:pointer}
+.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:84px}
+header{padding:22px 18px 10px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,248,246,.92);backdrop-filter:blur(10px);z-index:5}
+.title{font-size:26px;font-weight:800;letter-spacing:.04em}.subtitle{font-size:12px;color:var(--muted);margin-top:3px}
+.iconbtn{width:42px;height:42px;border-radius:50%;background:white;box-shadow:var(--shadow);color:var(--brown);font-size:20px}
+main{padding:8px 16px}.screen{display:none}.screen.active{display:block}
+.hero{background:linear-gradient(135deg,#fff,#fff0f0);border:1px solid var(--line);border-radius:28px;padding:20px;box-shadow:var(--shadow);margin:8px 0 14px;position:relative;overflow:hidden}
+.hero h2{margin:0 0 8px;font-size:22px}.hero p{margin:0;color:var(--muted);line-height:1.7}.bear{font-size:58px;position:absolute;right:18px;bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:15px}.big{font-size:29px;font-weight:800}.muted{color:var(--muted);font-size:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{padding:7px 11px;border-radius:999px;background:#fff0f2;color:#b35d6c;font-size:12px}
+.mood{display:flex;gap:8px;flex-wrap:wrap}.mood button{background:#fff5f3;border:1px solid var(--line);border-radius:16px;padding:9px;font-size:21px}.mood button.sel{background:#ffdbe2;outline:2px solid #f7a0ac}
+.progress{height:10px;background:#f8e6e2;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#f58f9c,#f9b4bf);border-radius:99px}
+.btn{background:var(--pink);color:white;padding:12px 16px;border-radius:16px;font-weight:700;box-shadow:0 5px 12px rgba(245,143,156,.25)}.btn.alt{background:#fff0f2;color:#b35d6c;box-shadow:none}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}.field:focus{outline:2px solid #ffd1d8}
+textarea.field{min-height:110px;resize:vertical}
+.check{display:flex;gap:10px;align-items:center;padding:9px 0}.check input{accent-color:var(--pink);width:18px;height:18px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);height:78px;background:rgba(255,253,252,.96);border-top:1px solid var(--line);display:flex;z-index:10;box-shadow:0 -8px 24px rgba(130,80,65,.06)}
+.nav button{flex:1;background:none;color:#a9877b;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.nav button strong{font-size:22px}.nav button.active{color:#ed7182}
+.listitem{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f5e5e1}.listitem:last-child{border-bottom:0}
+.reward{display:flex;gap:12px;overflow:auto;padding-bottom:4px}.reward .mini{min-width:112px;background:#fff4f1;border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.room{height:260px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(#fff1f2 0 62%,#fbe4d6 62%);position:relative;overflow:hidden;margin-bottom:12px}
+.room:before{content:"";position:absolute;left:20px;top:28px;width:110px;height:90px;border-radius:12px;background:#dff2f5;border:8px solid #ffd6cf;box-shadow:inset 0 0 0 2px white}
+.sofa{position:absolute;left:22%;bottom:32px;width:56%;height:74px;background:#f6b5be;border-radius:28px 28px 12px 12px}.sofa:before{content:"🧸  🐻  🐤";position:absolute;left:18px;top:-46px;font-size:40px;white-space:nowrap}.table{position:absolute;left:38%;bottom:10px;width:24%;height:35px;background:#e7b88f;border-radius:50%}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{padding:8px 0;text-align:center;border-radius:12px;background:#fff6f4;font-size:12px}.day.has{background:#ffe0e5}.day.today{outline:2px solid #f58f9c}.day small{display:block}
+.toggle{display:flex;align-items:center;gap:10px}.switch{width:50px;height:28px;border-radius:20px;background:#ddd;position:relative}.switch.on{background:#f58f9c}.switch:after{content:"";position:absolute;width:22px;height:22px;top:3px;left:3px;background:white;border-radius:50%;transition:.2s}.switch.on:after{left:25px}
+.tag{display:inline-block;background:#fff0f2;border-radius:999px;padding:5px 9px;margin:3px;font-size:11px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted)}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffdfe6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="きょうのわたし">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+<header>
+  <button class="iconbtn" onclick="history.back()" aria-label="戻る">‹</button>
+  <div><div class="title" id="headerTitle">🌸 きょうのわたし</div><div class="subtitle">毎日のわたしを、やさしく記録♡</div></div>
+  <button class="iconbtn" onclick="show('settings')" aria-label="設定">⚙️</button>
+</header>
+
+<main>
+<section id="home" class="screen active">
+  <div class="hero"><h2>今日もよくがんばったね♡</h2><p id="homeMsg">小さな記録も、ちゃんと「わたし」の一日だよ。</p><div class="bear">🧸</div></div>
+  <div class="grid">
+    <div class="card"><h3>😊 今日の気分</h3><div class="big" id="homeMood">未記録</div></div>
+    <div class="card"><h3>⚖️ 今日の体重</h3><div class="big" id="homeWeight">＊＊＊ kg</div><div class="muted">タップで表示設定</div></div>
+  </div>
+  <div class="card"><div class="row"><h3>✅ 今日のやること</h3><button class="btn alt" onclick="show('record')">＋ 記録する</button></div><div id="homeTasks"></div></div>
+  <div class="card"><h3>⭐ 今日の習慣</h3><div id="homeHabits"></div></div>
+  <div class="card"><div class="row"><h3>🌷 今月の達成率</h3><strong id="homeRate">0%</strong></div><div class="progress"><i id="homeBar" style="width:0%"></i></div></div>
+</section>
+
+<section id="record" class="screen">
+  <div class="hero"><h2>📝 今日のわたしを記録しよう</h2><p>全部書かなくても大丈夫。できるところだけでOK♡</p></div>
+  <div class="card"><h3>🌸 気分</h3><div class="mood" id="moodBtns">
+    <button data-mood="うれしい">😊</button><button data-mood="たのしい">🥰</button><button data-mood="ふつう">🙂</button><button data-mood="つかれた">😌</button><button data-mood="しんどい">😢</button>
+  </div></div>
+  <div class="card"><h3>⚖️ 体重</h3><input id="weight" class="field" type="number" step="0.1" placeholder="例：52.4"> <div class="muted" style="margin-top:7px">kg</div></div>
+  <div class="card"><h3>📖 日記</h3><textarea id="diary" class="field" placeholder="今日はどんな一日だった？"></textarea></div>
+  <div class="card"><h3>⭐ 習慣</h3>
+    <label class="check"><input type="checkbox" data-habit="水を飲む">💧 水を飲む</label>
+    <label class="check"><input type="checkbox" data-habit="運動する">🚶 運動する</label>
+    <label class="check"><input type="checkbox" data-habit="ストレッチ">🧘 ストレッチ</label>
+    <label class="check"><input type="checkbox" data-habit="日記を書く">📖 日記を書く</label>
+    <label class="check"><input type="checkbox" data-habit="自分磨き">💅 自分磨き</label>
+  </div>
+  <div class="card"><h3>🎯 今日のやること</h3><div id="taskInputs"></div><button class="btn alt" onclick="addTask()">＋ やることを追加</button></div>
+  <button class="btn" style="width:100%;margin:4px 0 18px" onclick="saveRecord()">今日の記録を保存する♡</button>
+</section>
+
+<section id="calendar" class="screen">
+  <div class="hero"><h2>📅 カレンダー</h2><p>日付をタップすると、その日のわたしを見られるよ。</p></div>
+  <div class="card"><div class="row"><button class="iconbtn" onclick="changeMonth(-1)">‹</button><strong id="monthLabel"></strong><button class="iconbtn" onclick="changeMonth(1)">›</button></div><div class="calendar" id="calendarGrid" style="margin-top:14px"></div></div>
+  <div class="card" id="selectedDay"><h3>🌸 日付を選んでね</h3><div class="empty">記録した日をタップすると詳細が表示されます。</div></div>
+</section>
+
+<section id="achievement" class="screen">
+  <div class="hero"><h2>⭐ 達成記録</h2><p>できた日をいっぱい褒めよう♡</p></div>
+  <div class="card"><div class="row"><span>今月の達成率</span><strong class="big" id="rateBig">0%</strong></div><div class="progress"><i id="rateBar" style="width:0%"></i></div><p class="muted" id="rateText">まずは今日を記録してみよう♪</p></div>
+  <div class="grid">
+    <div class="card"><h3>🔥 連続記録</h3><div class="big" id="streak">0日</div></div>
+    <div class="card"><h3>📝 記録した日</h3><div class="big" id="recordDays">0日</div></div>
+  </div>
+  <div class="card"><h3>🌱 習慣の達成状況</h3><div id="habitStats"></div></div>
+  <div class="card"><h3>🏆 バッジ</h3><div class="reward" id="badges"></div></div>
+</section>
+
+<section id="monthly" class="screen">
+  <div class="hero"><h2>🌸 今月のわたし</h2><p>1か月のわたしを振り返ろう♡</p><div class="bear">🌷</div></div>
+  <div class="grid">
+    <div class="card"><h3>📅 記録した日</h3><div class="big" id="mDays">0日</div></div>
+    <div class="card"><h3>⭐ 達成率</h3><div class="big" id="mRate">0%</div></div>
+    <div class="card"><h3>😊 多かった気分</h3><div class="big" id="mMood">-</div></div>
+    <div class="card"><h3>📖 日記</h3><div class="big" id="mDiary">0日</div></div>
+  </div>
+  <div class="card"><h3>⚖️ 体重の変化</h3><div class="row"><span class="big" id="mWeight">＊＊＊ kg</span><span class="pill">非表示中</span></div><p class="muted">体重表示はマイページで変更できます。</p></div>
+  <div class="card"><h3>🌱 習慣</h3><div id="mHabits"></div></div>
+  <div class="card"><h3>🌱 来月やりたいこと</h3><textarea id="nextMonth" class="field" placeholder="来月やりたいこと、楽しみにしていることを書こう♡"></textarea><button class="btn" style="margin-top:10px" onclick="saveNextMonth()">保存する</button></div>
+  <div class="card"><h3>💌 今月のわたしから</h3><p>できた日も、できなかった日も、全部わたし。今月もよくがんばったね♡</p></div>
+</section>
+
+<section id="search" class="screen">
+  <div class="hero"><h2>🔍 検索・振り返り</h2><p>過去の「わたし」を見つけよう♡</p></div>
+  <div class="card"><input id="searchInput" class="field" placeholder="日記・気分・タグなどを検索" oninput="renderSearch()"><div style="margin-top:10px"><button class="btn alt" onclick="quickSearch('楽しい')">楽しかった日</button> <button class="btn alt" onclick="quickSearch('日記')">日記あり</button></div></div>
+  <div class="card"><h3>📖 記録一覧</h3><div id="searchResults"></div></div>
+</section>
+
+<section id="rewards" class="screen">
+  <div class="hero"><h2>🎁 ごほうびBOX</h2><p>がんばったわたしに、ごほうびを♡</p><div class="bear">🎁</div></div>
+  <div class="card"><div class="row"><div><div class="muted">ごほうびポイント</div><div class="big" id="points">0 pt</div></div><button class="btn" onclick="openReward()">BOXを開ける</button></div></div>
+  <div class="card"><h3>🌷 最近もらったごほうび</h3><div class="reward"><div class="mini">🧸<br>くまスタンプ</div><div class="mini">🌸<br>お花の飾り</div><div class="mini">🎀<br>ピンク背景</div></div></div>
+  <div class="card"><h3>⭐ ポイントをGETしよう</h3><div id="rewardGoals"></div></div>
+</section>
+
+<section id="room" class="screen">
+  <div class="hero"><h2>🏠 わたしのお部屋</h2><p>ごほうびを集めて、自分だけのお部屋を作ろう♡</p></div>
+  <div class="room"><div class="sofa"></div><div class="table"></div></div>
+  <div class="card"><h3>🌷 集めたごほうびアイテム</h3><div class="reward"><div class="mini">🌸<br>お花の背景</div><div class="mini">🛋️<br>ピンクのソファ</div><div class="mini">🪴<br>グリーン</div><div class="mini">💡<br>ランプ</div><div class="mini">📚<br>本だな</div></div></div>
+</section>
+
+<section id="settings" class="screen">
+  <div class="hero"><h2>👤 マイページ</h2><p>「きょうのわたし」を自分好みにしよう♡</p></div>
+  <div class="card"><h3>⚖️ 体重の表示</h3><div class="toggle"><span id="weightModeText">カレンダーなどでは ＊＊＊ kg と表示</span><button class="switch" id="weightSwitch" onclick="toggleWeight()"></button></div></div>
+  <div class="card"><h3>🎯 目標体重</h3><input id="goalWeight" class="field" type="number" step="0.1" placeholder="目標体重（kg）"><button class="btn" style="margin-top:10px" onclick="saveGoal()">保存</button></div>
+  <div class="card"><h3>✨ すぐ開く</h3><div class="grid"><button class="btn alt" onclick="show('monthly')">🌸 今月のわたし</button><button class="btn alt" onclick="show('search')">🔍 振り返り</button><button class="btn alt" onclick="show('rewards')">🎁 ごほうび</button><button class="btn alt" onclick="show('room')">🏠 お部屋</button></div></div>
+</section>
+</main>
+
+<nav class="nav">
+<button data-nav="home" onclick="show('home')"><strong>🏠</strong>ホーム</button>
+<button data-nav="calendar" onclick="show('calendar')"><strong>📅</strong>カレンダー</button>
+<button data-nav="record" onclick="show('record')"><strong>＋</strong>記録する</button>
+<button data-nav="achievement" onclick="show('achievement')"><strong>⭐</strong>達成記録</button>
+<button data-nav="settings" onclick="show('settings')"><strong>👤</strong>マイページ</button>
+</nav>
+</div>
+
+<script>
+const KEY='kyounowatashi_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"records":{},"nextMonth":"","weightHidden":true,"goalWeight":"","points":0}');
+let currentMonth=new Date(); currentMonth.setDate(1); let selectedDate=todayKey();
+const habits=['水を飲む','運動する','ストレッチ','日記を書く','自分磨き'];
+const moodEmoji={'うれしい':'😊','たのしい':'🥰','ふつう':'🙂','つかれた':'😌','しんどい':'😢'};
+function todayKey(){let d=new Date();return fmt(d)}
+function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));
+ const titles={home:'🌸 きょうのわたし',record:'📝 記録する',calendar:'📅 カレンダー',achievement:'⭐ 達成記録',monthly:'🌸 今月のわたし',search:'🔍 検索・振り返り',rewards:'🎁 ごほうびBOX',room:'🏠 わたしのお部屋',settings:'👤 マイページ'};
+ document.getElementById('headerTitle').textContent=titles[id]||'🌸 きょうのわたし';
+ refresh();
+}
+function getRec(k){return db.records[k]||{}}
+function refresh(){
+ loadRecordForm(); renderHome(); renderCalendar(); renderAchievement(); renderMonthly(); renderSearch(); renderRewards(); renderSettings();
+}
+function loadRecordForm(){
+ let r=getRec(todayKey()); document.getElementById('weight').value=r.weight||''; document.getElementById('diary').value=r.diary||'';
+ document.querySelectorAll('#moodBtns button').forEach(b=>b.classList.toggle('sel',b.dataset.mood===r.mood));
+ document.querySelectorAll('[data-habit]').forEach(c=>c.checked=!!(r.habits||[]).includes(c.dataset.habit));
+ let box=document.getElementById('taskInputs'); box.innerHTML='';
+ (r.tasks&&r.tasks.length?r.tasks:['']).forEach(t=>addTask(t,false));
+}
+function addTask(value='',render=true){let box=document.getElementById('taskInputs');let div=document.createElement('div');div.className='row';div.style.marginBottom='7px';div.innerHTML='<input class="field taskText" placeholder="やること" value="'+String(value).replaceAll('"','&quot;')+'"><button class="iconbtn" onclick="this.parentElement.remove()">×</button>';box.appendChild(div);if(render){}}
+document.querySelectorAll('#moodBtns button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#moodBtns button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')}));
+function saveRecord(){
+ let mood=document.querySelector('#moodBtns .sel')?.dataset.mood||''; let habits=[...document.querySelectorAll('[data-habit]:checked')].map(x=>x.dataset.habit);
+ let tasks=[...document.querySelectorAll('.taskText')].map(x=>x.value.trim()).filter(Boolean);
+ db.records[todayKey()]={mood,weight:document.getElementById('weight').value,diary:document.getElementById('diary').value.trim(),habits,tasks,updated:Date.now()};
+ db.points+=10; save(); alert('今日の記録を保存したよ♡ +10pt'); show('home');
+}
+function renderHome(){
+ let r=getRec(todayKey()); document.getElementById('homeMood').textContent=r.mood?(moodEmoji[r.mood]+' '+r.mood):'未記録';
+ document.getElementById('homeWeight').textContent=db.weightHidden?'＊＊＊ kg':(r.weight?r.weight+' kg':'未記録');
+ document.getElementById('homeTasks').innerHTML=(r.tasks&&r.tasks.length)?r.tasks.map(t=>'<div class="listitem">☑️ '+esc(t)+'</div>').join(''):'<div class="empty">まだ登録していないよ♡</div>';
+ document.getElementById('homeHabits').innerHTML=habits.map(h=>'<div class="row" style="padding:6px 0"><span>'+h+'</span><span>'+(r.habits||[]).includes(h)?'🌸':'○'+'</span></div>').join('');
+ let rate=calcRate();document.getElementById('homeRate').textContent=rate+'%';document.getElementById('homeBar').style.width=rate+'%';
+}
+function monthKeys(y,m){let last=new Date(y,m+1,0).getDate();let a=[];for(let i=1;i<=last;i++)a.push(fmt(new Date(y,m,i)));return a}
+function calcRate(){
+ let keys=monthKeys(new Date().getFullYear(),new Date().getMonth()); let score=0,total=keys.length*3;
+ keys.forEach(k=>{let r=getRec(k);if(r.mood)score++;if(r.diary)score++;if((r.habits||[]).length)score++}); return total?Math.round(score/total*100):0;
+}
+function changeMonth(n){currentMonth.setMonth(currentMonth.getMonth()+n);renderCalendar()}
+function renderCalendar(){
+ let y=currentMonth.getFullYear(),m=currentMonth.getMonth(); document.getElementById('monthLabel').textContent=y+'年'+(m+1)+'月';
+ let grid=document.getElementById('calendarGrid');grid.innerHTML=['日','月','火','水','木','金','土'].map(x=>'<div class="muted" style="text-align:center">'+x+'</div>').join('');
+ let start=new Date(y,m,1).getDay(), last=new Date(y,m+1,0).getDate(); for(let i=0;i<start;i++)grid.innerHTML+='<div></div>';
+ for(let d=1;d<=last;d++){let k=fmt(new Date(y,m,d)),r=getRec(k);grid.innerHTML+='<button class="day '+(r.mood?'has ':'')+(k===todayKey()?'today':'')+'" onclick="selectDate(\''+k+'\')">'+d+'<small>'+(r.mood?(moodEmoji[r.mood]):'')+'</small></button>'}
+ if(selectedDate)showDay(selectedDate);
+}
+function selectDate(k){selectedDate=k;showDay(k)}
+function showDay(k){let r=getRec(k);let box=document.getElementById('selectedDay');if(!r.mood&&!r.weight&&!r.diary&&!r.habits?.length&&!r.tasks?.length){box.innerHTML='<h3>🌸 '+k+' のわたし</h3><div class="empty">この日はまだ記録がないよ♡</div>';return}
+ box.innerHTML='<div class="row"><h3>🌸 '+k+' のわたし</h3><span class="pill">'+(r.mood?moodEmoji[r.mood]+' '+r.mood:'未記録')+'</span></div>'+
+ '<p>'+esc(r.diary||'日記はありません')+'</p>'+
+ '<div class="row"><span>⚖️ '+(db.weightHidden?'＊＊＊':(r.weight||'未記録'))+' kg</span><span>⭐ '+(r.habits||[]).length+' 習慣</span></div>'+
+ '<div style="margin-top:10px">'+(r.tasks||[]).map(t=>'<span class="tag">✓ '+esc(t)+'</span>').join('')+'</div>'}
+function renderAchievement(){
+ let rate=calcRate();document.getElementById('rateBig').textContent=rate+'%';document.getElementById('rateBar').style.width=rate+'%';
+ let keys=monthKeys(new Date().getFullYear(),new Date().getMonth()),days=keys.filter(k=>Object.keys(getRec(k)).length).length;document.getElementById('recordDays').textContent=days+'日';
+ let streak=0;for(let i=0;i<365;i++){let d=new Date();d.setDate(d.getDate()-i);if(Object.keys(getRec(fmt(d))).length)streak++;else break}document.getElementById('streak').textContent=streak+'日';
+ document.getElementById('rateText').textContent=rate?('今月のペース、ちゃんと積み重なってるよ♡'): 'まずは今日を記録してみよう♪';
+ document.getElementById('habitStats').innerHTML=habits.map(h=>{let n=keys.filter(k=>(getRec(k).habits||[]).includes(h)).length;let p=Math.round(n/keys.length*100);return '<div style="margin:10px 0"><div class="row"><span>'+h+'</span><span>'+n+'/'+keys.length+'日</span></div><div class="progress"><i style="width:'+p+'%"></i></div></div>'}).join('');
+ let badges=[['🌱','3日連続'],['🌷','7日連続'],['📖','日記10回'],['💧','水分20回'],['🎀','30日記録']];document.getElementById('badges').innerHTML=badges.map((b,i)=>'<div class="mini">'+b[0]+'<br><strong>'+b[1]+'</strong></div>').join('');
+}
+function renderMonthly(){
+ let keys=monthKeys(new Date().getFullYear(),new Date().getMonth());let rs=keys.map(getRec),days=rs.filter(r=>Object.keys(r).length).length;
+ document.getElementById('mDays').textContent=days+'日';document.getElementById('mRate').textContent=calcRate()+'%';document.getElementById('mDiary').textContent=rs.filter(r=>r.diary).length+'日';
+ let counts={};rs.forEach(r=>{if(r.mood)counts[r.mood]=(counts[r.mood]||0)+1});let top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];document.getElementById('mMood').textContent=top?(moodEmoji[top[0]]+' '+top[0]):'-';
+ let ws=rs.map(r=>Number(r.weight)).filter(Boolean);document.getElementById('mWeight').textContent=db.weightHidden?'＊＊＊ kg':(ws.length?(ws[ws.length-1]+' kg'):'未記録');
+ document.getElementById('mHabits').innerHTML=habits.map(h=>'<div class="row" style="padding:7px 0"><span>'+h+'</span><strong>'+rs.filter(r=>(r.habits||[]).includes(h)).length+'日</strong></div>').join('');
+ document.getElementById('nextMonth').value=db.nextMonth||'';
+}
+function saveNextMonth(){db.nextMonth=document.getElementById('nextMonth').value;save();alert('来月のやりたいことを保存したよ♡')}
+function renderSearch(){let q=(document.getElementById('searchInput')?.value||'').toLowerCase();let arr=Object.entries(db.records).filter(([k,r])=>!q||JSON.stringify(r).toLowerCase().includes(q)).sort((a,b)=>b[0].localeCompare(a[0]));document.getElementById('searchResults').innerHTML=arr.length?arr.map(([k,r])=>'<div class="listitem"><div style="font-size:22px">'+(r.mood?moodEmoji[r.mood]:'📝')+'</div><div><strong>'+k+'</strong><div class="muted">'+esc(r.diary||'記録あり')+'</div></div></div>').join(''):'<div class="empty">見つからなかったよ♡</div>'}
+function quickSearch(q){document.getElementById('searchInput').value=q;renderSearch()}
+function renderRewards(){document.getElementById('points').textContent=db.points+' pt';document.getElementById('rewardGoals').innerHTML='<div class="row"><span>📝 記録を保存</span><strong>+10pt</strong></div><div class="row" style="padding-top:10px"><span>⭐ 習慣を達成</span><strong>+5pt</strong></div><div class="row" style="padding-top:10px"><span>🌷 7日連続</span><strong>+50pt</strong></div>'}
+function openReward(){if(db.points>=100){db.points-=100;save();alert('🎁 ごほうびBOXを開けたよ！\n🌸 お花のカレンダー飾りをGET♡');refresh()}else alert('あと '+(100-db.points)+'pt でBOXを開けられるよ♡')}
+function toggleWeight(){db.weightHidden=!db.weightHidden;save();renderSettings();refresh()}
+function renderSettings(){let sw=document.getElementById('weightSwitch');if(!sw)return;sw.classList.toggle('on',db.weightHidden);document.getElementById('weightModeText').textContent=db.weightHidden?'カレンダーなどでは ＊＊＊ kg と表示':'体重を数字で表示';document.getElementById('goalWeight').value=db.goalWeight||''}
+function saveGoal(){db.goalWeight=document.getElementById('goalWeight').value;save();alert('目標を保存したよ♡')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+refresh();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>

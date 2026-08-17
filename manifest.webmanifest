@@ -1,0 +1,20 @@
+{
+  "name": "きょうのわたし",
+  "short_name": "きょうのわたし",
+  "description": "毎日のわたしを、やさしく記録するアプリ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8f6",
+  "theme_color": "#ffdfe6",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
